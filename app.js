@@ -10,7 +10,7 @@ let loader=document.querySelector("#loader");
 let icon=document.querySelector(".icon");
 let forecast=document.querySelector(".forecastInfo");
 
-const apiKey="fc1e435e77da68dedc2b462f02ac8320";
+const apiKey="d71402f8cfffdce975e2e253f62001e4";
 
 btn1.addEventListener("click",function(){
     const city=input.value;

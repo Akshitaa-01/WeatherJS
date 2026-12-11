@@ -1,40 +1,53 @@
 # 🌦️ WeatherJS
 
-WeatherJS is a lightweight weather dashboard built with plain HTML, CSS, and JavaScript. Look up a city to see its current weather and a five-entry forecast, or allow location access to load weather for your current coordinates.
+WeatherJS is a lightweight weather dashboard built with HTML, CSS, and JavaScript. Search for a city to see current conditions and a short forecast, or allow location access to check the weather around you.
 
-## ✨ What it shows
+## 🌍 Live demo
 
-- 🌡️ Current temperature in Celsius, weather description, humidity, and wind speed
-- 📅 Weather icons and a five-item forecast with weekday, temperature, and conditions
-- 🎨 A background theme that changes for clear, cloudy, rainy, and snowy weather
-- ⏳ A loading indicator while weather data is requested
+Try WeatherJS here: [https://akshitaa-01.github.io/WeatherJS/](https://akshitaa-01.github.io/WeatherJS/)
 
-## 🚀 Getting started
+> The live site is deployed using GitHub Pages.
 
-There is no build system or package installation. Clone or download this repository, then serve the project directory locally and open the page in a browser.
+## ✨ Features
 
-For example, with Python installed:
+- 🌡️ Current temperature in Celsius, weather conditions, humidity, and wind speed
+- 📅 Weather icons and a five-entry forecast
+- 🎨 Background themes that respond to clear, cloudy, rainy, or snowy weather
+- 📍 City search or browser-based location lookup
+- ⏳ Loading indicator while weather data is fetched
 
-```sh
-python -m http.server 8000
-```
+## 🚀 Run locally
 
-Then visit <http://localhost:8000>. You can also open `index.html` directly for city search; running a local server is recommended for consistent browser behavior and required for geolocation in many browsers.
+There is no build step or package installation. Clone or download the repository and open `index.html` in a browser. City search works directly from the page. To use geolocation, open it from a secure context such as a deployed HTTPS site or `localhost`, then allow the browser's location prompt. Both features need an internet connection.
+
 
 ## 🧭 Using the app
 
 1. Enter a city name and select the search button, or press Enter.
 2. To use your current location, select **Use precise location** and allow the browser's location prompt.
 
-The app requests current conditions first, then loads forecast data for the same city or coordinates. Both requests need an internet connection.
+WeatherJS requests current conditions and then loads forecast data for the same city or coordinates.
 
-## 🌐 Weather data and dependencies
+## 📚 What I learned
 
-- Weather information: [OpenWeatherMap Current Weather API](https://openweathermap.org/current) and [5 Day / 3 Hour Forecast API](https://openweathermap.org/forecast5)
-- HTTP requests: [Axios](https://axios-http.com/) via jsDelivr CDN
-- Search and location icons: [Font Awesome](https://fontawesome.com/) via cdnjs
+- Integrating third-party REST APIs using Axios.
+- Working with asynchronous JavaScript using `async/await` and error handling.
+- Using the Browser Geolocation API to retrieve latitude and longitude.
+- Manipulating the DOM to dynamically render API responses.
+- Handling loading states and API failures.
+- Updating UI styling dynamically based on weather conditions.
 
-The API key is currently embedded in `app.js`. Browser-side keys are visible to anyone using the site. Before publishing or sharing a production deployment, use a server-side endpoint and configure an appropriately restricted key. API availability and request limits depend on the OpenWeatherMap account.
+## 🔌 APIs and libraries
+
+- Weather data: [OpenWeatherMap Current Weather API](https://openweathermap.org/current) and [5 Day / 3 Hour Forecast API](https://openweathermap.org/forecast5)
+- HTTP requests: [Axios](https://axios-http.com/) loaded from jsDelivr
+- Icons: [Font Awesome](https://fontawesome.com/) loaded from cdnjs
+
+### API key
+
+WeatherJS uses an OpenWeatherMap API key to retrieve weather data. To run your own instance, create an [OpenWeatherMap account](https://home.openweathermap.org/users/sign_up), get an API key, and replace the placeholder value of `apiKey` in `app.js` with your key.
+
+**Note:** The API key used in this frontend application is publicly accessible. Usage is subject to the API provider's limits. For production applications, API keys should be stored server-side and requests should be routed through a backend.
 
 ## 📁 Project files
 
@@ -48,6 +61,5 @@ WeatherJS/
 
 ## 📝 Notes
 
-- Geolocation requires user permission and is generally available only on HTTPS pages or `localhost`.
-- If a request fails, the app displays a generic alert. Check the city spelling, network connection, API key, and API quota.
-- The forecast currently renders the first five forecast records returned by OpenWeatherMap; these are time slots, not guaranteed one-per-day summaries.
+- If a request fails, check the city name, internet connection, and API key.
+- The forecast displays the first five 3-hour forecast records returned by OpenWeatherMap, not five daily forecasts.
